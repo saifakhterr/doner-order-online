@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berlin Döner Haus — Order Direct</title>
+<meta name="description" content="Fresh döner in Berlin. Order directly and skip the delivery-app fees.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#14100D;
+    --surface:#1E1813;
+    --surface-2:#271F18;
+    --line:#392E24;
+    --amber:#E8A33D;
+    --chili:#E23A2E;
+    --chili-dark:#B32A20;
+    --cream:#F5EDE0;
+    --muted:#A89A87;
+    --green:#6FBF73;
+    --radius:14px;
+    --maxw:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Anton',sans-serif;font-weight:400;letter-spacing:.5px;text-transform:uppercase;line-height:.95}
+  .mono{font-family:'Space Mono',monospace}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .accent{color:var(--amber)}
+  .chili{color:var(--chili)}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:60;
+    background:rgba(20,16,13,.82);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Anton',sans-serif;font-size:22px;letter-spacing:1px;text-transform:uppercase}
+  .brand .spit{
+    width:26px;height:26px;border-radius:50%;
+    background:conic-gradient(from 0deg,var(--amber),var(--chili),var(--amber));
+    box-shadow:0 0 14px rgba(232,163,61,.6);
+    display:inline-block;flex:none;
+  }
+  .brand span.b2{color:var(--amber)}
+  .nav-right{display:flex;align-items:center;gap:14px}
+  .nav-links{display:flex;gap:26px}
+  .nav-links a{font-size:14px;font-weight:600;color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--cream)}
+  .lang{
+    display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;font-size:12px;font-weight:700
+  }
+  .lang button{background:none;border:none;color:var(--muted);padding:6px 11px;cursor:pointer;font-weight:700}
+  .lang button.on{background:var(--amber);color:#1a130c}
+  .cart-btn{
+    position:relative;background:var(--chili);color:#fff;border:none;
+    padding:9px 16px 9px 14px;border-radius:99px;font-weight:700;font-size:14px;
+    cursor:pointer;display:flex;align-items:center;gap:8px;transition:transform .15s,background .2s;
+  }
+  .cart-btn:hover{background:var(--chili-dark);transform:translateY(-1px)}
+  .cart-count{
+    background:#fff;color:var(--chili);border-radius:99px;min-width:20px;height:20px;
+    display:inline-flex;align-items:center;justify-content:center;font-size:12px;padding:0 5px
+  }
+  .burger{display:none;background:none;border:none;color:var(--cream);font-size:24px;cursor:pointer}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;overflow:hidden;padding:78px 0 68px}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:0;
+    background:radial-gradient(60% 55% at 72% 30%,rgba(232,163,61,.28),transparent 60%),
+               radial-gradient(50% 50% at 20% 80%,rgba(226,58,46,.18),transparent 60%);
+    animation:glow 7s ease-in-out infinite alternate;
+  }
+  @keyframes glow{from{opacity:.7}to{opacity:1}}
+  .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+  .status{
+    display:inline-flex;align-items:center;gap:8px;background:var(--surface);
+    border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600;margin-bottom:22px
+  }
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+  .dot.closed{background:var(--muted);box-shadow:none}
+  .hero h1{font-size:clamp(44px,7vw,86px);margin-bottom:18px}
+  .hero h1 em{color:var(--amber);font-style:normal}
+  .hero p.lead{font-size:18px;color:var(--muted);max-width:460px;margin-bottom:30px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    border:none;cursor:pointer;font-weight:700;font-size:15px;border-radius:99px;
+    padding:14px 26px;transition:transform .15s,box-shadow .2s,background .2s;font-family:inherit
+  }
+  .btn-primary{background:var(--chili);color:#fff}
+  .btn-primary:hover{background:var(--chili-dark);transform:translateY(-2px);box-shadow:0 10px 26px rgba(226,58,46,.3)}
+  .btn-ghost{background:transparent;color:var(--cream);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--amber);color:var(--amber)}
+  .hero-card{
+    background:linear-gradient(160deg,var(--surface-2),var(--surface));
+    border:1px solid var(--line);border-radius:22px;padding:30px;position:relative;overflow:hidden
+  }
+  .hero-card .price-stamp{
+    font-family:'Anton',sans-serif;font-size:64px;color:var(--amber);line-height:1
+  }
+  .hero-card .price-stamp small{font-size:20px;color:var(--muted);vertical-align:super}
+  .hero-card h3{font-size:24px;margin:6px 0 14px}
+  .hero-card ul{list-style:none;display:grid;gap:11px}
+  .hero-card li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--cream)}
+  .hero-card li b{color:var(--amber);font-family:'Space Mono',monospace;flex:none}
+
+  /* ---------- COMMISSION STRIP ---------- */
+  .strip{background:var(--chili);color:#fff;padding:26px 0}
+  .strip .wrap{display:flex;align-items:center;justify-content:center;gap:34px;flex-wrap:wrap;text-align:center}
+  .strip .big{font-family:'Anton',sans-serif;font-size:52px;line-height:1}
+  .strip p{max-width:520px;font-size:15px;font-weight:500;opacity:.95}
+
+  /* ---------- SECTION SHELL ---------- */
+  section.block{padding:70px 0}
+  .eyebrow{color:var(--amber);font-size:13px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:12px}
+  .sec-head{margin-bottom:38px}
+  .sec-head h2{font-size:clamp(30px,4.5vw,46px)}
+  .sec-head h2 em{color:var(--amber);font-style:normal}
+
+  /* ---------- MENU ---------- */
+  .menu-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+  .menu-tabs button{
+    background:var(--surface);border:1px solid var(--line);color:var(--muted);
+    padding:9px 18px;border-radius:99px;font-weight:600;font-size:14px;cursor:pointer;transition:.2s;font-family:inherit
+  }
+  .menu-tabs button.on{background:var(--amber);color:#1a130c;border-color:var(--amber)}
+  .menu-tabs button:hover:not(.on){color:var(--cream);border-color:var(--muted)}
+  .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .item{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;display:flex;justify-content:space-between;gap:16px;transition:transform .18s,border-color .2s
+  }
+  .item:hover{transform:translateY(-3px);border-color:var(--amber)}
+  .item .info{flex:1}
+  .item .name{font-size:17px;font-weight:700;margin-bottom:5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .item .desc{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+  .badge{font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:3px 7px;border-radius:5px}
+  .badge.veg{background:rgba(111,191,115,.15);color:var(--green)}
+  .badge.pop{background:rgba(232,163,61,.16);color:var(--amber)}
+  .spice{color:var(--chili);font-size:13px;letter-spacing:1px}
+  .item .right{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:12px}
+  .item .price{font-family:'Space Mono',monospace;font-weight:700;font-size:17px;color:var(--cream)}
+  .add{
+    background:var(--surface-2);border:1px solid var(--line);color:var(--amber);
+    width:38px;height:38px;border-radius:10px;font-size:22px;cursor:pointer;transition:.18s;line-height:1;font-family:inherit
+  }
+  .add:hover{background:var(--amber);color:#1a130c;border-color:var(--amber)}
+
+  /* ---------- REVIEWS ---------- */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .review{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .stars{color:var(--amber);letter-spacing:2px;margin-bottom:12px}
+  .review p{font-size:14.5px;margin-bottom:14px}
+  .review .who{font-size:13px;color:var(--muted);font-weight:600}
+
+  /* ---------- LOCATION ---------- */
+  .loc{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .loc-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .loc-card h3{font-size:22px;margin-bottom:16px}
+  .loc-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .loc-row:last-child{border-bottom:none}
+  .loc-row .day{color:var(--muted)}
+  .map-card{
+    background:linear-gradient(160deg,var(--surface-2),var(--surface));
+    border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;justify-content:center
+  }
+  .map-card .pin{font-size:40px;margin-bottom:10px}
+  .map-card .addr{font-size:18px;font-weight:700;margin-bottom:6px}
+  .map-card .sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line);padding:44px 0 30px;margin-top:20px}
+  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+  .foot .brand{font-size:18px}
+  .foot p{color:var(--muted);font-size:13px}
+  .foot .socials{display:flex;gap:16px;font-size:14px;font-weight:600;color:var(--muted)}
+  .foot .socials a:hover{color:var(--amber)}
+
+  /* ---------- CART DRAWER ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.3s;z-index:90}
+  .overlay.open{opacity:1;pointer-events:auto}
+  .drawer{
+    position:fixed;top:0;right:0;height:100%;width:400px;max-width:92vw;background:var(--bg);
+    border-left:1px solid var(--line);z-index:100;transform:translateX(100%);transition:transform .32s cubic-bezier(.4,0,.2,1);
+    display:flex;flex-direction:column
+  }
+  .drawer.open{transform:translateX(0)}
+  .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:22px;border-bottom:1px solid var(--line)}
+  .drawer-head h3{font-size:22px}
+  .close-x{background:none;border:none;color:var(--muted);font-size:26px;cursor:pointer;line-height:1}
+  .mode-toggle{display:flex;padding:16px 22px 0;gap:8px}
+  .mode-toggle button{
+    flex:1;background:var(--surface);border:1px solid var(--line);color:var(--muted);
+    padding:10px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit
+  }
+  .mode-toggle button.on{background:var(--surface-2);color:var(--amber);border-color:var(--amber)}
+  .cart-items{flex:1;overflow-y:auto;padding:16px 22px}
+  .empty{text-align:center;color:var(--muted);padding:60px 10px;font-size:15px;line-height:1.7}
+  .crow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .crow .cname{font-size:15px;font-weight:600}
+  .crow .cunit{font-size:12px;color:var(--muted);font-family:'Space Mono',monospace}
+  .qty{display:flex;align-items:center;gap:10px}
+  .qty button{background:var(--surface);border:1px solid var(--line);color:var(--cream);width:30px;height:30px;border-radius:8px;font-size:17px;cursor:pointer;font-family:inherit}
+  .qty button:hover{border-color:var(--amber);color:var(--amber)}
+  .qty span{min-width:18px;text-align:center;font-weight:700}
+  .cart-foot{border-top:1px solid var(--line);padding:20px 22px;background:var(--surface)}
+  .sumline{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:8px}
+  .sumline.total{color:var(--cream);font-size:20px;font-weight:800;margin:12px 0 4px}
+  .sumline.total span:last-child{font-family:'Space Mono',monospace}
+  .minwarn{font-size:12.5px;color:var(--chili);margin:8px 0;text-align:center}
+  .checkout{width:100%;background:var(--chili);color:#fff;border:none;padding:15px;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer;margin-top:8px;font-family:inherit;transition:.2s}
+  .checkout:hover:not(:disabled){background:var(--chili-dark)}
+  .checkout:disabled{opacity:.4;cursor:not-allowed}
+  .confirm{text-align:center;padding:44px 22px}
+  .confirm .check{width:70px;height:70px;border-radius:50%;background:rgba(111,191,115,.15);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 20px}
+  .confirm h3{font-size:26px;margin-bottom:10px}
+  .confirm p{color:var(--muted);margin-bottom:8px}
+  .confirm .ordernum{font-family:'Space Mono',monospace;color:var(--amber);font-size:18px;font-weight:700;margin:14px 0}
+  .confirm .eta{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:18px}
+  .confirm .eta b{color:var(--cream);font-size:22px;font-family:'Space Mono',monospace}
+
+  /* mobile cart bar */
+  .mobile-bar{
+    position:fixed;bottom:0;left:0;right:0;z-index:55;background:var(--chili);color:#fff;
+    display:none;align-items:center;justify-content:space-between;padding:14px 20px;
+    transform:translateY(120%);transition:transform .3s;font-weight:700
+  }
+  .mobile-bar.show{transform:translateY(0)}
+  .mobile-bar .mono{font-size:16px}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:30px}
+    .hero-card{order:-1}
+    .menu-grid{grid-template-columns:1fr}
+    .reviews{grid-template-columns:1fr}
+    .loc{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .burger{display:block}
+    .strip .wrap{gap:16px}
+    .strip .big{font-size:42px}
+    .mobile-bar{display:flex}
+    .cart-btn .lbl{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand"><span class="spit"></span>Berlin <span class="b2">Döner</span> Haus</div>
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a href="#menu" data-en="Menu" data-de="Speisekarte">Menu</a>
+        <a href="#why" data-en="Order Direct" data-de="Direkt Bestellen">Order Direct</a>
+        <a href="#reviews" data-en="Reviews" data-de="Bewertungen">Reviews</a>
+        <a href="#location" data-en="Find Us" data-de="Standort">Find Us</a>
+      </nav>
+      <div class="lang">
+        <button id="en" class="on" onclick="setLang('en')">EN</button>
+        <button id="de" onclick="setLang('de')">DE</button>
+      </div>
+      <button class="cart-btn" onclick="openCart()">
+        <span class="lbl" data-en="Cart" data-de="Warenkorb">Cart</span>
+        <span class="cart-count" id="navCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="status"><span class="dot" id="statusDot"></span><span id="statusText">Open now · closes 02:00</span></span>
+      <h1 data-en="Berlin's döner,<br>done <em>right</em>." data-de="Berlins Döner,<br>richtig <em>gemacht</em>.">Berlin's döner,<br>done <em>right</em>.</h1>
+      <p class="lead" data-en="Marinated to order, carved fresh off the spit, wrapped hot. Order straight from us in Lichtenberg — no app, no 30% markup." data-de="Frisch mariniert, direkt vom Spieß geschnitten, heiß eingewickelt. Bestelle direkt bei uns in Lichtenberg — keine App, kein 30% Aufschlag.">Marinated to order, carved fresh off the spit, wrapped hot. Order straight from us in Lichtenberg — no app, no 30% markup.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" onclick="goMenu()" data-en="Order now →" data-de="Jetzt bestellen →">Order now →</button>
+        <a href="#why" class="btn btn-ghost" data-en="Why order direct?" data-de="Warum direkt?">Why order direct?</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="price-stamp"><small>€</small>7<small>.00</small></div>
+      <h3 data-en="The Classic Döner" data-de="Der Klassiker Döner">The Classic Döner</h3>
+      <ul>
+        <li><b>01</b><span data-en="Veal & chicken, spit-roasted all day" data-de="Kalb & Hähnchen, den ganzen Tag am Spieß">Veal &amp; chicken, spit-roasted all day</span></li>
+        <li><b>02</b><span data-en="Fresh flatbread from the stone oven" data-de="Frisches Fladenbrot aus dem Steinofen">Fresh flatbread from the stone oven</span></li>
+        <li><b>03</b><span data-en="Salad, red cabbage, your sauce of choice" data-de="Salat, Rotkohl, Soße nach Wahl">Salad, red cabbage, your sauce of choice</span></li>
+        <li><b>04</b><span data-en="Ready in ~8 minutes for pickup" data-de="In ca. 8 Minuten abholbereit">Ready in ~8 minutes for pickup</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- COMMISSION STRIP -->
+<section class="strip" id="why">
+  <div class="wrap">
+    <div class="big">0%</div>
+    <p data-en="Order through Lieferando or Uber Eats and up to 30% of what you pay goes to the app. Order here and every euro stays with the shop — same food, same speed, better price." data-de="Bestellst du über Lieferando oder Uber Eats, gehen bis zu 30% an die App. Bestelle hier und jeder Euro bleibt im Laden — gleiches Essen, gleiches Tempo, besserer Preis.">Order through Lieferando or Uber Eats and up to 30% of what you pay goes to the app. Order here and every euro stays with the shop — same food, same speed, better price.</p>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="block" id="menu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow" data-en="The Menu" data-de="Die Speisekarte">The Menu</div>
+      <h2 data-en="Pick your <em>plate</em>." data-de="Wähle dein <em>Gericht</em>.">Pick your <em>plate</em>.</h2>
+    </div>
+    <div class="menu-tabs reveal" id="tabs"></div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="block" id="reviews" style="background:var(--surface)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow" data-en="What Berlin says" data-de="Was Berlin sagt">What Berlin says</div>
+      <h2 data-en="4.8 stars, <em>1,200+</em> orders." data-de="4,8 Sterne, <em>1.200+</em> Bestellungen.">4.8 stars, <em>1,200+</em> orders.</h2>
+    </div>
+    <div class="reviews">
+      <div class="review reveal"><div class="stars">★★★★★</div><p data-en="&ldquo;Best döner in Lichtenberg, hands down. The veal is proper and the bread is warm every single time.&rdquo;" data-de="&bdquo;Bester Döner in Lichtenberg, ganz klar. Das Kalbfleisch ist top und das Brot jedes Mal warm.&ldquo;">&ldquo;Best döner in Lichtenberg, hands down. The veal is proper and the bread is warm every single time.&rdquo;</p><div class="who">— Marco K.</div></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><p data-en="&ldquo;Ordered direct, saved a couple euros, ready before I even got there. Never using the app again.&rdquo;" data-de="&bdquo;Direkt bestellt, ein paar Euro gespart, fertig bevor ich da war. Nutze die App nie wieder.&ldquo;">&ldquo;Ordered direct, saved a couple euros, ready before I even got there. Never using the app again.&rdquo;</p><div class="who">— Lena T.</div></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><p data-en="&ldquo;Falafel dürüm is unreal and actually vegan. Portions are huge for the price.&rdquo;" data-de="&bdquo;Falafel Dürüm ist der Wahnsinn und wirklich vegan. Riesige Portionen für den Preis.&ldquo;">&ldquo;Falafel dürüm is unreal and actually vegan. Portions are huge for the price.&rdquo;</p><div class="who">— Deniz A.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="block" id="location">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow" data-en="Find Us" data-de="Standort">Find Us</div>
+      <h2 data-en="Hot food, <em>right here</em>." data-de="Heißes Essen, <em>gleich hier</em>.">Hot food, <em>right here</em>.</h2>
+    </div>
+    <div class="loc">
+      <div class="loc-card reveal">
+        <h3 data-en="Opening hours" data-de="Öffnungszeiten">Opening hours</h3>
+        <div class="loc-row"><span class="day" data-en="Monday – Thursday" data-de="Montag – Donnerstag">Monday – Thursday</span><span>11:00 – 24:00</span></div>
+        <div class="loc-row"><span class="day" data-en="Friday – Saturday" data-de="Freitag – Samstag">Friday – Saturday</span><span>11:00 – 02:00</span></div>
+        <div class="loc-row"><span class="day" data-en="Sunday" data-de="Sonntag">Sunday</span><span>12:00 – 24:00</span></div>
+        <div class="loc-row"><span class="day" data-en="Pickup time" data-de="Abholzeit">Pickup time</span><span data-en="~8 min" data-de="~8 Min">~8 min</span></div>
+        <div class="loc-row"><span class="day" data-en="Delivery radius" data-de="Lieferradius">Delivery radius</span><span>3 km</span></div>
+      </div>
+      <div class="map-card reveal">
+        <div class="pin">📍</div>
+        <div class="addr">Rhinstraße 79</div>
+        <div class="sub">10315 Berlin · Lichtenberg</div>
+        <a href="#menu" class="btn btn-primary" style="align-self:flex-start" data-en="Start your order" data-de="Bestellung starten">Start your order</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="brand"><span class="spit"></span>Berlin <span class="b2">Döner</span> Haus</div>
+      <p style="margin-top:8px" data-en="Rhinstraße 79 · 10315 Berlin · Made fresh daily." data-de="Rhinstraße 79 · 10315 Berlin · Täglich frisch.">Rhinstraße 79 · 10315 Berlin · Made fresh daily.</p>
+    </div>
+    <div class="socials">
+      <a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Google</a>
+    </div>
+  </div>
+  <div class="wrap"><p style="color:var(--muted);font-size:12px;margin-top:20px">© 2026 Berlin Döner Haus · <span data-en="Demo site" data-de="Demo-Seite">Demo site</span></p></div>
+</footer>
+
+<!-- CART -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3 data-en="Your order" data-de="Deine Bestellung">Your order</h3>
+    <button class="close-x" onclick="closeCart()">×</button>
+  </div>
+  <div class="mode-toggle" id="modeToggle">
+    <button class="on" data-mode="pickup" onclick="setMode('pickup')" data-en="Pickup" data-de="Abholung">Pickup</button>
+    <button data-mode="delivery" onclick="setMode('delivery')" data-en="Delivery" data-de="Lieferung">Delivery</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot" id="cartFoot"></div>
+</aside>
+
+<!-- MOBILE BAR -->
+<div class="mobile-bar" id="mobileBar" onclick="openCart()">
+  <span data-en="View order" data-de="Bestellung ansehen">View order</span>
+  <span class="mono" id="mobileTotal">€0.00</span>
+</div>
+
+<script>
+/* ---------------- DATA ---------------- */
+const CATS = [
+  {id:'doner', en:'Döner & Dürüm', de:'Döner & Dürüm'},
+  {id:'plates', en:'Plates', de:'Teller'},
+  {id:'sides', en:'Sides', de:'Beilagen'},
+  {id:'drinks', en:'Drinks', de:'Getränke'},
+  {id:'sweets', en:'Sweets', de:'Süßes'}
+];
+const MENU = [
+  {id:1,cat:'doner',en:'Classic Döner',de:'Klassischer Döner',den:'Veal & chicken, salad, red cabbage, sauce of choice.',dde:'Kalb & Hähnchen, Salat, Rotkohl, Soße nach Wahl.',p:7.00,spice:1,pop:true},
+  {id:2,cat:'doner',en:'Chicken Döner',de:'Hähnchen Döner',den:'All-chicken, lighter and lean, in warm flatbread.',dde:'Nur Hähnchen, leichter, im warmen Fladenbrot.',p:6.50,spice:1},
+  {id:3,cat:'doner',en:'Dürüm Wrap',de:'Dürüm',den:'Rolled in thin lavash with extra salad and herbs.',dde:'In dünnem Lavash gerollt, mit extra Salat und Kräutern.',p:7.50,spice:1},
+  {id:4,cat:'doner',en:'Döner Box',de:'Döner Box',den:'Meat over fries, cheese, sauce — no bread, all filling.',dde:'Fleisch auf Pommes, Käse, Soße — ohne Brot, voll gefüllt.',p:8.00,spice:2,pop:true},
+  {id:5,cat:'doner',en:'Falafel Dürüm',de:'Falafel Dürüm',den:'Crispy falafel, hummus, salad. Fully vegan.',dde:'Knusprige Falafel, Hummus, Salat. Komplett vegan.',p:6.50,spice:1,veg:true},
+  {id:6,cat:'doner',en:'Spicy Beef Döner',de:'Scharfer Rind Döner',den:'Marinated beef with chili sauce and jalapeños.',dde:'Mariniertes Rind mit Chilisoße und Jalapeños.',p:7.50,spice:3},
+  {id:7,cat:'plates',en:'İskender Plate',de:'İskender Teller',den:'Sliced döner over bread cubes, tomato sauce, yoghurt, butter.',dde:'Döner auf Brotwürfeln, Tomatensoße, Joghurt, Butter.',p:13.50,spice:2,pop:true},
+  {id:8,cat:'plates',en:'Döner Teller',de:'Döner Teller',den:'Generous meat, rice or fries, salad, bread, two sauces.',dde:'Reichlich Fleisch, Reis oder Pommes, Salat, Brot, zwei Soßen.',p:12.50,spice:1},
+  {id:9,cat:'plates',en:'Falafel Plate',de:'Falafel Teller',den:'Six falafel, hummus, rice, salad, tahini. Vegan.',dde:'Sechs Falafel, Hummus, Reis, Salat, Tahini. Vegan.',p:11.00,spice:1,veg:true},
+  {id:10,cat:'plates',en:'Lahmacun',de:'Lahmacun',den:'Thin Turkish flatbread with spiced mince, rolled with salad.',dde:'Dünnes türkisches Fladenbrot mit Hackfleisch, mit Salat gerollt.',p:6.00,spice:2},
+  {id:11,cat:'sides',en:'Fries',de:'Pommes',den:'Crispy, salted, with mayo or ketchup.',dde:'Knusprig, gesalzen, mit Mayo oder Ketchup.',p:3.50,spice:0,veg:true},
+  {id:12,cat:'sides',en:'Cheese Fries',de:'Käse Pommes',den:'Fries loaded with melted cheese sauce.',dde:'Pommes mit geschmolzener Käsesoße.',p:4.50,spice:0,veg:true},
+  {id:13,cat:'sides',en:'Sucuk Bites',de:'Sucuk Häppchen',den:'Grilled Turkish garlic sausage, six pieces.',dde:'Gegrillte türkische Knoblauchwurst, sechs Stück.',p:5.00,spice:2},
+  {id:14,cat:'sides',en:'Mixed Salad',de:'Gemischter Salat',den:'Fresh greens, tomato, cucumber, house dressing.',dde:'Frischer Salat, Tomate, Gurke, Hausdressing.',p:4.00,spice:0,veg:true},
+  {id:15,cat:'drinks',en:'Ayran',de:'Ayran',den:'Salted yoghurt drink, 250 ml. The classic pairing.',dde:'Gesalzenes Joghurtgetränk, 250 ml. Die klassische Wahl.',p:2.00,spice:0,veg:true},
+  {id:16,cat:'drinks',en:'Mango Lassi',de:'Mango Lassi',den:'Sweet, creamy mango yoghurt drink, 250 ml.',dde:'Süßes, cremiges Mango-Joghurt-Getränk, 250 ml.',p:3.00,spice:0,veg:true},
+  {id:17,cat:'drinks',en:'Soft Drink',de:'Softdrink',den:'Coca-Cola, Fanta or Sprite, 0.33 l.',dde:'Coca-Cola, Fanta oder Sprite, 0,33 l.',p:2.50,spice:0,veg:true},
+  {id:18,cat:'drinks',en:'Still Water',de:'Stilles Wasser',den:'Mineral water, 0.5 l.',dde:'Mineralwasser, 0,5 l.',p:2.00,spice:0,veg:true},
+  {id:19,cat:'sweets',en:'Baklava',de:'Baklava',den:'Two pieces, pistachio, honey syrup. Made in-house.',dde:'Zwei Stück, Pistazie, Honigsirup. Hausgemacht.',p:3.50,spice:0,veg:true},
+  {id:20,cat:'sweets',en:'Sütlaç',de:'Sütlaç',den:'Turkish baked rice pudding with cinnamon.',dde:'Türkischer gebackener Milchreis mit Zimt.',p:3.00,spice:0,veg:true}
+];
+
+/* ---------------- STATE ---------------- */
+let lang='en';
+let cart={};           // id -> qty
+let mode='pickup';
+let activeCat='doner';
+let confirmed=false;
+const FEES={pickup:{fee:0,min:0},delivery:{fee:1.90,min:12}};
+
+/* ---------------- LANG ---------------- */
+function setLang(l){
+  lang=l;
+  document.getElementById('en').classList.toggle('on',l==='en');
+  document.getElementById('de').classList.toggle('on',l==='de');
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-en]').forEach(el=>{el.innerHTML=el.dataset[l];});
+  renderTabs(); renderMenu(); renderCart();
+}
+
+/* ---------------- MENU RENDER ---------------- */
+function renderTabs(){
+  document.getElementById('tabs').innerHTML=CATS.map(c=>
+    `<button class="${c.id===activeCat?'on':''}" onclick="pickCat('${c.id}')">${c[lang]}</button>`).join('');
+}
+function pickCat(id){activeCat=id;renderTabs();renderMenu();}
+function fmt(n){return '€'+n.toFixed(2);}
+function renderMenu(){
+  const items=MENU.filter(m=>m.cat===activeCat);
+  document.getElementById('menuGrid').innerHTML=items.map(m=>{
+    const badges=[];
+    if(m.pop)badges.push(`<span class="badge pop">${lang==='en'?'Popular':'Beliebt'}</span>`);
+    if(m.veg)badges.push(`<span class="badge veg">${lang==='en'?'Veg':'Veg'}</span>`);
+    const spice=m.spice>0?`<span class="spice" title="spice">${'🌶️'.repeat(m.spice)}</span>`:'';
+    return `<div class="item">
+      <div class="info">
+        <div class="name">${m[lang]} ${badges.join(' ')} ${spice}</div>
+        <div class="desc">${lang==='en'?m.den:m.dde}</div>
+      </div>
+      <div class="right">
+        <div class="price">${fmt(m.p)}</div>
+        <button class="add" onclick="addItem(${m.id})" aria-label="add">+</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ---------------- CART LOGIC ---------------- */
+function addItem(id){confirmed=false;cart[id]=(cart[id]||0)+1;syncCart();pulse();}
+function dec(id){if(!cart[id])return;cart[id]--;if(cart[id]<=0)delete cart[id];syncCart();}
+function inc(id){cart[id]=(cart[id]||0)+1;syncCart();}
+function count(){return Object.values(cart).reduce((a,b)=>a+b,0);}
+function subtotal(){return Object.entries(cart).reduce((s,[id,q])=>s+MENU.find(m=>m.id==id).p*q,0);}
+function grandTotal(){return subtotal()+(count()?FEES[mode].fee:0);}
+
+function setMode(m){
+  mode=m;
+  document.querySelectorAll('#modeToggle button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
+  renderCart();
+}
+function syncCart(){
+  const c=count();
+  document.getElementById('navCount').textContent=c;
+  const mb=document.getElementById('mobileBar');
+  document.getElementById('mobileTotal').textContent=fmt(grandTotal());
+  mb.classList.toggle('show',c>0);
+  renderCart();
+}
+function pulse(){
+  const el=document.getElementById('navCount');
+  el.animate([{transform:'scale(1)'},{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:280});
+}
+
+function renderCart(){
+  const wrap=document.getElementById('cartItems');
+  const foot=document.getElementById('cartFoot');
+  const items=Object.entries(cart);
+
+  if(confirmed){
+    const num='BDH-'+Math.floor(1000+Math.random()*9000);
+    const mins=mode==='pickup'?'8–12':'25–35';
+    wrap.innerHTML=`<div class="confirm">
+      <div class="check">✓</div>
+      <h3>${lang==='en'?'Order placed!':'Bestellung aufgegeben!'}</h3>
+      <p>${lang==='en'?'Thanks — the kitchen is on it.':'Danke — die Küche legt los.'}</p>
+      <div class="ordernum">${num}</div>
+      <div class="eta">
+        <div style="color:var(--muted);font-size:13px;margin-bottom:4px">${lang==='en'?(mode==='pickup'?'Ready for pickup in':'Delivery in'):(mode==='pickup'?'Abholbereit in':'Lieferung in')}</div>
+        <b>${mins} min</b>
+      </div>
+    </div>`;
+    foot.innerHTML=`<button class="checkout" onclick="resetOrder()">${lang==='en'?'Start a new order':'Neue Bestellung'}</button>`;
+    return;
+  }
+
+  if(items.length===0){
+    wrap.innerHTML=`<div class="empty">${lang==='en'?'Your order is empty.<br>Add something hot from the menu.':'Deine Bestellung ist leer.<br>Füge etwas Leckeres hinzu.'}</div>`;
+    foot.innerHTML='';
+    return;
+  }
+
+  wrap.innerHTML=items.map(([id,q])=>{
+    const m=MENU.find(x=>x.id==id);
+    return `<div class="crow">
+      <div>
+        <div class="cname">${m[lang]}</div>
+        <div class="cunit">${fmt(m.p)} ${lang==='en'?'each':'pro Stück'}</div>
+      </div>
+      <div class="qty">
+        <button onclick="dec(${id})">−</button><span>${q}</span><button onclick="inc(${id})">+</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  const sub=subtotal(), fee=FEES[mode].fee, min=FEES[mode].min;
+  const belowMin=mode==='delivery'&&sub<min;
+  foot.innerHTML=`
+    <div class="sumline"><span>${lang==='en'?'Subtotal':'Zwischensumme'}</span><span class="mono">${fmt(sub)}</span></div>
+    <div class="sumline"><span>${mode==='pickup'?(lang==='en'?'Pickup':'Abholung'):(lang==='en'?'Delivery fee':'Liefergebühr')}</span><span class="mono">${fee?fmt(fee):(lang==='en'?'Free':'Gratis')}</span></div>
+    <div class="sumline total"><span>${lang==='en'?'Total':'Gesamt'}</span><span>${fmt(sub+(fee))}</span></div>
+    ${belowMin?`<div class="minwarn">${lang==='en'?`Add ${fmt(min-sub)} more for delivery (min ${fmt(min)})`:`Noch ${fmt(min-sub)} bis zum Mindestbestellwert (${fmt(min)})`}</div>`:''}
+    <button class="checkout" ${belowMin?'disabled':''} onclick="checkout()">${lang==='en'?'Place order':'Bestellen'} · ${fmt(sub+fee)}</button>`;
+}
+
+function checkout(){confirmed=true;renderCart();}
+function resetOrder(){cart={};confirmed=false;syncCart();}
+function openCart(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('open');}
+function closeCart(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('open');}
+function goMenu(){document.getElementById('menu').scrollIntoView();}
+
+/* ---------------- OPEN STATUS ---------------- */
+function updateStatus(){
+  const now=new Date();const day=now.getDay();const h=now.getHours();
+  let open;
+  if(day>=1&&day<=4)open=(h>=11||h<0)&&h<24;          // Mon-Thu 11-24
+  else if(day===5||day===6)open=(h>=11)||(h<2);        // Fri-Sat 11-02
+  else open=h>=12&&h<24;                               // Sun 12-24
+  const dot=document.getElementById('statusDot');
+  const txt=document.getElementById('statusText');
+  if(open){dot.classList.remove('closed');txt.textContent=lang==='en'?'Open now · fresh off the spit':'Jetzt geöffnet · frisch vom Spieß';}
+  else{dot.classList.add('closed');txt.textContent=lang==='en'?'Closed now · opens 11:00':'Jetzt geschlossen · öffnet 11:00';}
+}
+
+/* ---------------- REVEAL ---------------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------------- INIT ---------------- */
+renderTabs();renderMenu();renderCart();syncCart();updateStatus();
+</script>
+</body>
+</html>
